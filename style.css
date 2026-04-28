@@ -1,0 +1,156 @@
+/* MKSLB Finance Monitor - Custom CSS (Solid 2050 Architecture) */
+
+:root {
+    /* Theme: Green Dark (Default) */
+    --bg-main: #020617;
+    --bg-card: #0f172a;
+    --emerald: #10b981;
+    --gold: #d4af37;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: rgba(16, 185, 129, 0.2);
+}
+
+/* Theme: Premium Dark */
+.theme-premium-dark {
+    --bg-main: #0a0a0a;
+    --bg-card: #171717;
+    --emerald: #059669;
+    --gold: #fbbf24;
+}
+
+/* Theme: Beige Coffee */
+.theme-beige-coffee {
+    --bg-main: #f5f5f4;
+    --bg-card: #ffffff;
+    --emerald: #78350f;
+    --gold: #b45309;
+    --text-primary: #1c1917;
+    --text-secondary: #57534e;
+    --border-color: rgba(120, 53, 15, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease;
+    overflow-x: hidden;
+}
+
+.font-serif { font-family: 'Playfair Display', serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Utility Classes (Tailwind-like fallback) */
+.bg-card { background-color: var(--bg-card); }
+.text-emerald { color: var(--emerald); }
+.text-gold { color: var(--gold); }
+.border-emerald\/10 { border-color: var(--border-color); }
+.border-emerald\/20 { border-color: rgba(16, 185, 129, 0.3); }
+.bg-emerald { background-color: var(--emerald); }
+
+/* Layout & Containers */
+.min-h-screen { min-height: 100vh; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.max-w-7xl { max-w: 80rem; margin-left: auto; margin-right: auto; }
+.w-full { width: 100%; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.gap-6 { gap: 1.5rem; }
+.gap-4 { gap: 1rem; }
+.p-8 { padding: 2rem; }
+.p-6 { padding: 1.5rem; }
+.p-4 { padding: 1rem; }
+
+@media (min-width: 640px) {
+    .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+    .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lg\:col-span-2 { grid-column: span 2 / span 2; }
+}
+
+/* Components */
+.rounded-2xl { border-radius: 1rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.border { border-width: 1px; border-style: solid; }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+
+/* Glowing Indicator for Projects */
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.status-urgent {
+    background-color: #ef4444;
+    box-shadow: 0 0 10px #ef4444;
+    animation: pulse 2s infinite;
+}
+
+.status-active {
+    background-color: var(--emerald);
+    box-shadow: 0 0 10px var(--emerald);
+}
+
+.status-maintenance {
+    background-color: #f59e0b;
+    box-shadow: 0 0 10px #f59e0b;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--emerald);
+}
+
+/* Animations */
+.animate-pulse {
+    animation: pulse-emerald 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-emerald {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+}
+
+/* Custom Insets & Overlays */
+#login-overlay.hidden, #main-content.hidden, #user-profile.hidden {
+    display: none;
+}
+
+.backdrop-blur-sm { backdrop-filter: blur(4px); }
+.backdrop-blur-md { backdrop-filter: blur(12px); }
+
+/* Transitions */
+.transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.hover\:scale-\[1\.02\]:hover { transform: scale(1.02); }
